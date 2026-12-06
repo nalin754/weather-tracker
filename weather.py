@@ -127,7 +127,7 @@ forecast_df.to_csv("forecast_weather.csv", index=False)
 print("\nData saved to CSV files.")
 fig, ax = plt.subplots(figsize=(10, 5))
 ax.plot(
-    df["date"],
+    df["datetime"],
     df["temp_f"],
     color="steelblue",
     linewidth=2,
