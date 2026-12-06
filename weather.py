@@ -125,6 +125,9 @@ print(forecast_df)
 historical_df.to_csv("historical_weather.csv", index=False)
 forecast_df.to_csv("forecast_weather.csv", index=False)
 print("\nData saved to CSV files.")
+df["datetime"] = pd.to_datetime(df["time"])
+df = df.sort_values("datetime")
+
 fig, ax = plt.subplots(figsize=(10, 5))
 ax.plot(
     df["datetime"],
