@@ -1,7 +1,11 @@
 import requests
+import matplotlib
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 import pandas as pd
 from datetime import date
 import os
+os.environ['MPLBACKEND'] = 'Agg'
 LATITUDE = 44.423691
 LONGITUDE = -110.588516
 LOCATION_NAME = "Yellowstone"
@@ -33,6 +37,12 @@ def get_forecast(lat, lon):
     }
     response = requests.get(url, params=params)
     return response.json()
+def generate_dashboard():
+    # Question: Load the recorded temperatures from daily_log.csv and prepare the rows in chronological order.
+    df = pd.read_csv("daily_log.csv", skipinitialspace=True)
+    print(df.columns.tolist())
+    df["datetime"] = pd.to_datetime(df["time"])
+    df = df.sort_values("datetime")
 def get_current_weather(lat, lon):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
