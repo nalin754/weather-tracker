@@ -125,3 +125,13 @@ print(forecast_df)
 historical_df.to_csv("historical_weather.csv", index=False)
 forecast_df.to_csv("forecast_weather.csv", index=False)
 print("\nData saved to CSV files.")
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.plot(
+    df["datetime"],
+    df["temp_f"],
+    color="steelblue",
+    linewidth=2,
+    marker="o",
+    markersize=5,
+    label="Temp (°F)"
+)
