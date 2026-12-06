@@ -107,7 +107,7 @@ log_df.to_csv(
     header=not os.path.isfile(log_file),
     index=False
 )
-
+#
 # Result
 generate_dashboard()
 print(f"Weather analysis for {LOCATION_NAME}")
