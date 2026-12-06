@@ -43,6 +43,17 @@ def generate_dashboard():
     print(df.columns.tolist())
     df["datetime"] = pd.to_datetime(df["time"])
     df = df.sort_values("datetime")
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.plot(
+        df["datetime"],
+        df["temp_f"],
+        color="steelblue",
+        linewidth=2,
+        marker="o",
+        markersize=5,
+        label="Temp (°F)"
+    )
 def get_current_weather(lat, lon):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
@@ -125,16 +136,3 @@ print(forecast_df)
 historical_df.to_csv("historical_weather.csv", index=False)
 forecast_df.to_csv("forecast_weather.csv", index=False)
 print("\nData saved to CSV files.")
-df["datetime"] = pd.to_datetime(df["time"])
-df = df.sort_values("datetime")
-
-fig, ax = plt.subplots(figsize=(10, 5))
-ax.plot(
-    df["datetime"],
-    df["temp_f"],
-    color="steelblue",
-    linewidth=2,
-    marker="o",
-    markersize=5,
-    label="Temp (°F)"
-)
