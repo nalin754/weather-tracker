@@ -109,6 +109,7 @@ log_df.to_csv(
 )
 
 # Result
+generate_dashboard()
 print(f"Weather analysis for {LOCATION_NAME}")
 print("=" * 40)
 
