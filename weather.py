@@ -54,6 +54,24 @@ def generate_dashboard():
         markersize=5,
         label="Temp (°F)"
     )
+    max_idx = df["temp_f"].idxmax()
+    min_idx = df["temp_f"].idxmin()
+
+    ax.scatter(
+        df.loc[max_idx, "datetime"],
+        df.loc[max_idx, "temp_f"],
+        color="red",
+        zorder=5,
+        label=f"Max: {df.loc[max_idx, 'temp_f']}°F"
+    )
+
+    ax.scatter(
+        df.loc[min_idx, "datetime"],
+        df.loc[min_idx, "temp_f"],
+        color="blue",
+        zorder=5,
+        label=f"Min: {df.loc[min_idx, 'temp_f']}°F"
+    )
 def get_current_weather(lat, lon):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
@@ -121,24 +139,6 @@ log_df.to_csv(
 #
 # Result
 generate_dashboard()
-max_idx = df["temp_f"].idxmax()
-min_idx = df["temp_f"].idxmin()
-
-ax.scatter(
-    df.loc[max_idx, "datetime"],
-    df.loc[max_idx, "temp_f"],
-    color="red",
-    zorder=5,
-    label=f"Max: {df.loc[max_idx, 'temp_f']}°F"
-)
-
-ax.scatter(
-    df.loc[min_idx, "datetime"],
-    df.loc[min_idx, "temp_f"],
-    color="blue",
-    zorder=5,
-    label=f"Min: {df.loc[min_idx, 'temp_f']}°F"
-)
 print(f"Weather analysis for {LOCATION_NAME}")
 print("=" * 40)
 
