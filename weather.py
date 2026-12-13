@@ -121,6 +121,24 @@ log_df.to_csv(
 #
 # Result
 generate_dashboard()
+max_idx = df["temp_f"].idxmax()
+min_idx = df["temp_f"].idxmin()
+
+ax.scatter(
+    df.loc[max_idx, "datetime"],
+    df.loc[max_idx, "temp_f"],
+    color="red",
+    zorder=5,
+    label=f"Max: {df.loc[max_idx, 'temp_f']}°F"
+)
+
+ax.scatter(
+    df.loc[min_idx, "datetime"],
+    df.loc[min_idx, "temp_f"],
+    color="blue",
+    zorder=5,
+    label=f"Min: {df.loc[min_idx, 'temp_f']}°F"
+)
 print(f"Weather analysis for {LOCATION_NAME}")
 print("=" * 40)
 
@@ -131,6 +149,7 @@ print(f"Average Low: {historical_df['min_temp'].mean():.1f}°C")
 
 print("\n--- 7-Day Forecast ---")
 print(forecast_df)
+
 
 # Save to CSV
 historical_df.to_csv("historical_weather.csv", index=False)
