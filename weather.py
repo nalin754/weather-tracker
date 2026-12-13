@@ -72,6 +72,33 @@ def generate_dashboard():
         zorder=5,
         label=f"Min: {df.loc[min_idx, 'temp_f']}°F"
     )
+    ax.annotate(
+        f"Max: {df.loc[max_idx, 'temp_f']}°F",
+        xy=(df.loc[max_idx, "datetime"], df.loc[max_idx, "temp_f"]),
+        xytext=(10, 10),
+        textcoords="offset points",
+        color="red",
+        fontsize=9
+    )
+
+    ax.annotate(
+        f"Min: {df.loc[min_idx, 'temp_f']}°F",
+        xy=(df.loc[min_idx, "datetime"], df.loc[min_idx, "temp_f"]),
+        xytext=(10, -15),
+        textcoords="offset points",
+        color="blue",
+        fontsize=9
+    )
+
+    ax.set_ylim(df["temp_f"].min() - 5, df["temp_f"].max() + 8)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d %H:%M"))
+    plt.xticks(rotation=45)
+    ax.set_title("My City Temperature Dashboard")
+    ax.set_ylabel("Temperature (°F)")
+    ax.legend()
+    plt.tight_layout()
+    plt.savefig("dashboard.png", dpi=150)
+    plt.close()
 def get_current_weather(lat, lon):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
